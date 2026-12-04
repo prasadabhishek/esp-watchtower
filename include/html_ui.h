@@ -358,7 +358,7 @@ async function poll(){
     $('bmWn').innerText=s.ping_wan>=0?`${s.ping_wan} ms (${s.ping_wan<=100?'🟢 Fast':'🔴 Lagging'})`:'🔴 ISP Outage';
     $('bmJt').innerText=`${s.jitter_ms||0} ms (${(s.jitter_ms||0)<=15?'🟢 Smooth':((s.jitter_ms||0)<=30?'🟡 Minor Lag':'🔴 Traffic Jam')})`;
     $('bmTxt').innerText=s.blame_desc||'OK';
-    $('bmBox').style.borderColor=s.blame_verdict===0?'var(--grn)':(s.blame_verdict===1?'var(--red)':(s.blame_verdict===4?'var(--red)':'var(--amb)'));
+    $('sec-blame').style.borderColor=s.blame_verdict===0?'var(--grn)':(s.blame_verdict===1?'var(--red)':(s.blame_verdict===4?'var(--red)':'var(--amb)'));
     $('bmFl').innerText=s.pings_failed;
     const dg=s.dns_gw_ms>=0?s.dns_gw_ms+'ms':'--',dc=s.dns_cf_ms>=0?s.dns_cf_ms+'ms':'--';
     $('dn').innerText=`${dg}/${dc}`;
@@ -383,7 +383,9 @@ async function poll(){
     }
     const l=await(await fetch('/api/logs')).json();
     $('lg').innerText=l.map(x=>`[${x.t}s] [${x.type}] ${x.msg}`).join('\n');
-  }catch(e){}
+  }catch(e){
+    console.error("Watchtower telemetry refresh failed:", e);
+}
 }
 setInterval(poll,4000);poll();
 </script>
